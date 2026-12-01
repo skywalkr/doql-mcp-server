@@ -36,6 +36,11 @@ class Device42Client:
     async def __aexit__(self, *exc_info: object) -> None:
         await self._http.aclose()
 
+    async def check_connectivity(self) -> None:
+        """Test connectivity to Device42 by pinging the dictionary endpoint."""
+        response = await self._http.get(DICTIONARY_PATH)
+        response.raise_for_status()
+
     async def _request_token(self) -> str:
         response = await self._http.post(
             TOKEN_PATH,

@@ -4,12 +4,27 @@ import logging
 import sys
 from typing import Any, Sequence
 
+import httpx
+
 from .client import Device42Client
 from .config import Device42Settings
 from .dictionary import extract_schemas
 from .server import build_server
 
 logger = logging.getLogger("doql_mcp")
+
+
+async def check_connectivity(settings: Device42Settings) -> None:
+    """Check Device42 connectivity on startup by testing the token endpoint."""
+    try:
+        async with Device42Client(settings) as client:
+            await client.check_connectivity()
+    except httpx.HTTPStatusError as exc:
+        logger.error("Device42 error: %d %s", exc.response.status_code, exc.response.reason_phrase)
+        raise SystemExit(1) from exc
+    except Exception as exc:
+        logger.error("Error: %s", exc)
+        raise SystemExit(1) from exc
 
 
 async def load_schemas(settings: Device42Settings) -> dict[str, Any]:
@@ -31,6 +46,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     logging.basicConfig(stream=sys.stderr, level=logging.INFO)
 
     settings = Device42Settings.from_env()
+    asyncio.run(check_connectivity(settings))
     schemas = asyncio.run(load_schemas(settings))
     logger.info("Loaded %d Device42 schemas", len(schemas))
 
