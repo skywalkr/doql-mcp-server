@@ -53,7 +53,7 @@ def build_server(settings: Device42Settings, schemas: dict[str, Any]) -> MCPServ
 
     @server.tool()
     async def query_doql(query: str, output_type: Literal["json", "csv"] = "json") -> str:
-        """Run a read-only DOQL SELECT query against Device42 and return the results."""
+        """Run a read-only DOQL SELECT query. CSV results include a header row."""
         if not SELECT_PATTERN.match(query) or ";" in query:
             raise ToolError("Only a single DOQL SELECT query is allowed (no semicolons).")
         try:

@@ -99,7 +99,7 @@ Example stdio configuration for an MCP client:
 
 | Tool | Arguments | Description |
 | --- | --- | --- |
-| `query_doql` | `query: str`, `output_type: "json" \| "csv"` (default `json`) | Runs a read-only DOQL `SELECT` and returns the result. |
+| `query_doql` | `query: str`, `output_type: "json" \| "csv"` (default `json`) | Runs a read-only DOQL `SELECT` and returns the result. CSV results include a header row. |
 | `list_schemas` | `search: str` (optional) | Lists view names, filtered by a case-insensitive substring. |
 | `get_schema` | `name: str` | Returns the dictionary entry for one view, including its columns and data types. |
 

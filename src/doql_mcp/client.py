@@ -53,9 +53,12 @@ class Device42Client:
         return response.json()
 
     async def run_doql(self, query: str, output_type: str) -> str:
+        params = {"query": query, "output_type": output_type}
+        if output_type == "csv":
+            params["header"] = "yes"
         response = await self._http.get(
             DOQL_PATH,
-            params={"query": query, "output_type": output_type},
+            params=params,
         )
         response.raise_for_status()
         return response.text

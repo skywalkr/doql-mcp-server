@@ -9,7 +9,7 @@ description: Query the live Device42 instance through the device42-doql MCP serv
 
 - `list_schemas(search)`: list view names from the live dictionary. `search` is an optional case-insensitive substring, for example `search="device"`. Always pass `search` to keep output small.
 - `get_schema(name)`: return the full dictionary entry for one view, including columns and data types. Output is large (about 28 KB for `view_device_v2`), so request only the views you need.
-- `query_doql(query, output_type)`: run a read-only DOQL `SELECT`. `output_type` is `json` (default) or `csv`.
+- `query_doql(query, output_type)`: run a read-only DOQL `SELECT`. `output_type` is `json` (default) or `csv`, which includes a header row.
 
 ## Steps
 
