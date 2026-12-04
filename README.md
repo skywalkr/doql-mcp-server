@@ -36,24 +36,26 @@ The server reads its configuration from environment variables.
 
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |
-| `D42_BASE_URL` | Yes | | Base URL of the Device42 instance, for example `https://d42.example.com`. |
-| `D42_CLIENT_KEY` | One auth pair | | API Client key. Used with `D42_CLIENT_SECRET` to request a bearer token. |
-| `D42_CLIENT_SECRET` | One auth pair | | API Client secret. Must be set together with `D42_CLIENT_KEY`. |
-| `D42_USERNAME` | One auth pair | | Username for HTTP basic auth. Used with `D42_PASSWORD`. |
-| `D42_PASSWORD` | One auth pair | | Password for HTTP basic auth. Used with `D42_USERNAME`. |
-| `D42_VERIFY_SSL` | No | `true` | Set to `false` to skip TLS certificate verification. Accepts `1`, `true`, `yes`, or `on` as true. |
-| `D42_TIMEOUT` | No | `30` | HTTP timeout in seconds. |
+| `API_BASE_URL` | Yes | | Base URL of the Device42 instance, for example `https://d42.example.com`. |
+| `AUTH_TYPE` | Yes | | `basic` for username/password or `tauth` for API Client token authentication. |
+| `AUTH_CLIENT_ID` | For `tauth` | | API Client key. Used with `AUTH_CLIENT_SECRET` to request a bearer token. |
+| `AUTH_CLIENT_SECRET` | For `tauth` | | API Client secret. |
+| `AUTH_USERNAME` | For `basic` | | Username for HTTP basic auth. |
+| `AUTH_PASSWORD` | For `basic` | | Password for HTTP basic auth. |
+| `VERIFY_SSL` | No | `true` | Set to `false` to skip TLS certificate verification. Accepts `1`, `true`, `yes`, or `on` as true. |
+| `API_TIMEOUT` | No | `30` | HTTP timeout in seconds. |
 
-If both an API Client pair and a username/password pair are set, the API Client pair is used.
+Only the credentials for the selected `AUTH_TYPE` are used. Both credentials for that type must be set.
 
 ## Usage
 
 Start the server with the default stdio transport:
 
 ```bash
-export D42_BASE_URL=https://d42.example.com
-export D42_CLIENT_KEY=your-key
-export D42_CLIENT_SECRET=your-secret
+export API_BASE_URL=https://d42.example.com
+export AUTH_TYPE=tauth
+export AUTH_CLIENT_ID=your-key
+export AUTH_CLIENT_SECRET=your-secret
 doql-mcp
 ```
 
@@ -83,9 +85,10 @@ Example stdio configuration for an MCP client:
     "device42-doql": {
       "command": "doql-mcp",
       "env": {
-        "D42_BASE_URL": "https://d42.example.com",
-        "D42_CLIENT_KEY": "your-key",
-        "D42_CLIENT_SECRET": "your-secret"
+        "API_BASE_URL": "https://d42.example.com",
+        "AUTH_TYPE": "tauth",
+        "AUTH_CLIENT_ID": "your-key",
+        "AUTH_CLIENT_SECRET": "your-secret"
       }
     }
   }
@@ -118,9 +121,10 @@ Run it with the streamable HTTP transport on port 8000, which is the image defau
 
 ```bash
 docker run --rm -p 8000:8000 \
-  -e D42_BASE_URL=https://d42.example.com \
-  -e D42_CLIENT_KEY=your-key \
-  -e D42_CLIENT_SECRET=your-secret \
+  -e API_BASE_URL=https://d42.example.com \
+  -e AUTH_TYPE=tauth \
+  -e AUTH_CLIENT_ID=your-key \
+  -e AUTH_CLIENT_SECRET=your-secret \
   doql-mcp
 ```
 
@@ -144,7 +148,7 @@ Dockerfile       Container image definition
 
 ## Development
 
-Run the server locally against a Device42 instance using the configuration above. The project has no test suite yet.
+Run the server locally against a Device42 instance using the configuration above. Run the tests with `python -m unittest discover -s tests`.
 
 ## Notes
 
